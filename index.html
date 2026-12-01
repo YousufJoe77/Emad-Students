@@ -1,59 +1,338 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
   <title>Emad English | Homework Submission</title>
+
   <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:#f3f6fb;color:#172033;font-family:Arial,sans-serif;display:grid;place-items:center;padding:24px}
-    .wrap{width:min(100%,650px)}
-    .brand{font-weight:800;letter-spacing:-1px;font-size:26px;margin-bottom:22px}
-    .brand span{color:#536dfe}
-    .card{background:white;border:1px solid #e5eaf3;border-radius:22px;padding:clamp(22px,5vw,40px);box-shadow:0 18px 60px #1c2a4410}
-    .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#536dfe;text-transform:uppercase}
-    h1{font-size:clamp(27px,5vw,38px);letter-spacing:-1px;margin:10px 0}
-    p{color:#68748a;line-height:1.6;margin-top:0}
-    label{display:block;font-size:13px;font-weight:700;margin:19px 0 8px}
-    input,select{width:100%;padding:14px 15px;border:1px solid #dce3ef;border-radius:11px;font:inherit;color:#172033;background:white;outline:none}
-    input:focus,select:focus{border-color:#536dfe;box-shadow:0 0 0 3px #536dfe18}
-    .drop{border:1.5px dashed #c8d2e4;border-radius:14px;padding:20px;background:#f9faff}
-    .drop input{border:0;padding:8px 0;background:transparent}
-    .hint{font-size:12px;color:#7a8598;margin-top:7px}
-    button{width:100%;border:0;border-radius:11px;padding:15px;background:#536dfe;color:white;font:700 15px Arial,sans-serif;cursor:pointer;margin-top:22px}
-    button:disabled{opacity:.6;cursor:wait}
-    #status{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:13px;display:none;overflow-wrap:anywhere}
-    #status.ok{display:block;background:#eafaf1;color:#147a45}
-    #status.err{display:block;background:#fff0f0;color:#b42318}
-    footer{text-align:center;color:#8791a3;font-size:12px;margin-top:18px}
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #e6ecff 0, transparent 35%),
+        #f3f6fb;
+      color: #172033;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: min(100%, 650px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    .brand-name span {
+      color: #536dfe;
+    }
+
+    .flag {
+      font-size: 29px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 5px #17203320);
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5eaf3;
+      border-radius: 24px;
+      padding: clamp(22px, 5vw, 40px);
+      box-shadow: 0 18px 60px #1c2a4410;
+    }
+
+    .teacher {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      padding: 16px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, #f5f7ff, #fff);
+      border: 1px solid #e7ebfa;
+      border-radius: 18px;
+    }
+
+    .teacher-photo-wrap {
+      position: relative;
+      flex: 0 0 94px;
+      width: 94px;
+      height: 94px;
+    }
+
+    .teacher-photo {
+      width: 94px;
+      height: 94px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 4px 16px #17203320;
+      background: #e8edf8;
+      display: block;
+    }
+
+    .flag-badge {
+      position: absolute;
+      right: -5px;
+      bottom: -2px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: white;
+      border-radius: 50%;
+      border: 1px solid #e5eaf3;
+      font-size: 21px;
+      box-shadow: 0 3px 10px #17203315;
+    }
+
+    .teacher-info {
+      min-width: 0;
+    }
+
+    .teacher-label {
+      color: #536dfe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .teacher-info h2 {
+      margin: 0 0 6px;
+      font-size: clamp(19px, 4vw, 24px);
+      letter-spacing: -.5px;
+    }
+
+    .teacher-info p {
+      margin: 0;
+      color: #68748a;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #536dfe;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(27px, 5vw, 38px);
+      letter-spacing: -1px;
+      margin: 10px 0;
+    }
+
+    .intro {
+      color: #68748a;
+      line-height: 1.6;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 19px 0 8px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #dce3ef;
+      border-radius: 11px;
+      font: inherit;
+      color: #172033;
+      background: white;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #536dfe;
+      box-shadow: 0 0 0 3px #536dfe18;
+    }
+
+    .drop {
+      border: 1.5px dashed #c8d2e4;
+      border-radius: 14px;
+      padding: 20px;
+      background: #f9faff;
+    }
+
+    .drop input {
+      border: 0;
+      padding: 8px 0;
+      background: transparent;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #7a8598;
+      margin-top: 7px;
+      line-height: 1.5;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 15px;
+      background: #536dfe;
+      color: white;
+      font: 700 15px Arial, sans-serif;
+      cursor: pointer;
+      margin-top: 22px;
+      transition: background .2s, transform .2s;
+    }
+
+    button:hover {
+      background: #4057e8;
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    #status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    #status.ok {
+      display: block;
+      background: #eafaf1;
+      color: #147a45;
+    }
+
+    #status.err {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    footer {
+      text-align: center;
+      color: #8791a3;
+      font-size: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 16px;
+      }
+
+      .teacher {
+        gap: 13px;
+        padding: 12px;
+      }
+
+      .teacher-photo-wrap,
+      .teacher-photo {
+        width: 78px;
+        height: 78px;
+      }
+
+      .teacher-photo-wrap {
+        flex-basis: 78px;
+      }
+
+      .flag-badge {
+        width: 29px;
+        height: 29px;
+        font-size: 18px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <main class="wrap">
-    <div class="brand">EMAD<span>.</span> ENGLISH</div>
+
+    <div class="brand">
+      <span class="brand-name">EMAD<span>.</span> ENGLISH</span>
+      <span class="flag" aria-label="United Kingdom flag">🇬🇧</span>
+    </div>
 
     <section class="card">
+
+      <div class="teacher">
+        <div class="teacher-photo-wrap">
+          <img
+            class="teacher-photo"
+            src="teacher.webp"
+            alt="English teacher"
+          >
+          <span class="flag-badge" aria-label="British flag">🇬🇧</span>
+        </div>
+
+        <div class="teacher-info">
+          <div class="teacher-label">Your English Teacher</div>
+          <h2>Mr. Emad</h2>
+          <p>Welcome to your English homework portal.</p>
+        </div>
+      </div>
+
       <div class="eyebrow">Student portal</div>
       <h1>Submit your homework.</h1>
-      <p>Enter your details and upload your homework file. Please check your information before submitting.</p>
+      <p class="intro">
+        Enter your details and upload your homework file.
+        Please check your information before submitting.
+      </p>
 
       <form id="homeworkForm">
+
         <label for="studentName">Full name</label>
-        <input id="studentName" maxlength="120" autocomplete="name"
-          placeholder="Enter your full name" required>
+        <input
+          id="studentName"
+          maxlength="120"
+          autocomplete="name"
+          placeholder="Enter your full name"
+          required
+        >
 
         <label for="stage">Your stage</label>
         <select id="stage" required>
           <option value="">Choose your stage</option>
-           <option>Grade 1</option>
-           <option>Grade 2</option>
+          <option>Grade 1</option>
+          <option>Grade 2</option>
           <option>Grade 3</option>
           <option>Grade 4</option>
           <option>Grade 5</option>
-           <option>Grade 6</option>
-           <option>1nd Preparatory</option>
-           <option>2nd Preparatory</option>
+          <option>Grade 6</option>
+          <option>1st Preparatory</option>
+          <option>2nd Preparatory</option>
           <option>3rd Preparatory</option>
           <option>1st Secondary</option>
           <option>2nd Secondary</option>
@@ -62,24 +341,40 @@
 
         <label for="homeworkFile">Homework file</label>
         <div class="drop">
-          <input id="homeworkFile" type="file"
-            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp" required>
-          <div class="hint">PDF, Word, or image files. Maximum size: 10 MB.</div>
+          <input
+            id="homeworkFile"
+            type="file"
+            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp"
+            required
+          >
+          <div class="hint">
+            PDF, Word, or image files. Maximum size: 10 MB.
+          </div>
         </div>
 
-        <button id="submitBtn" type="submit">Submit homework</button>
+        <button id="submitBtn" type="submit">
+          Submit homework
+        </button>
+
       </form>
 
-      <div id="status" role="status"></div>
+      <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <footer>Emad English · Homework submission portal</footer>
+    <footer>
+      🇬🇧 Emad English · Homework submission portal
+    </footer>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    const SUPABASE_URL = "https://qwljyziwookssiuxahfr.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UEnx7UzAp3l2lCTXRqRmQg_ZolHqMGU";
+    const SUPABASE_URL =
+      "https://qwljyziwookssiuxahfr.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_UEnx7UzAp3l2lCTXRqRmQg_ZolHqMGU";
 
     const db = window.supabase.createClient(
       SUPABASE_URL,
@@ -98,9 +393,14 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const studentName = document.getElementById("studentName").value.trim();
-      const stage = document.getElementById("stage").value;
-      const file = document.getElementById("homeworkFile").files[0];
+      const studentName =
+        document.getElementById("studentName").value.trim();
+
+      const stage =
+        document.getElementById("stage").value;
+
+      const file =
+        document.getElementById("homeworkFile").files[0];
 
       if (!studentName || !stage || !file) return;
 
@@ -114,11 +414,17 @@
       ];
 
       if (file.size > 10 * 1024 * 1024) {
-        return showStatus("The file is larger than 10 MB. Please choose a smaller file.", "err");
+        return showStatus(
+          "The file is larger than 10 MB. Please choose a smaller file.",
+          "err"
+        );
       }
 
       if (file.type && !allowed.includes(file.type)) {
-        return showStatus("This file type is not supported. Upload a PDF, Word document, or image.", "err");
+        return showStatus(
+          "This file type is not supported. Upload a PDF, Word document, or image.",
+          "err"
+        );
       }
 
       button.disabled = true;
@@ -130,10 +436,15 @@
 
       try {
         if (!crypto.randomUUID) {
-          throw new Error("Your browser does not support secure file upload. Please use an updated browser.");
+          throw new Error(
+            "Your browser does not support secure file upload. Please use an updated browser."
+          );
         }
 
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-120);
+        const safeName = file.name
+          .replace(/[^a-zA-Z0-9._-]/g, "_")
+          .slice(-120);
+
         path = `${crypto.randomUUID()}/${Date.now()}-${safeName}`;
 
         const upload = await db.storage
@@ -158,15 +469,21 @@
         }
 
         form.reset();
-        showStatus("Homework submitted successfully. You can close this page now.", "ok");
+
+        showStatus(
+          "Homework submitted successfully. You can close this page now.",
+          "ok"
+        );
 
       } catch (error) {
         console.error(error);
+
         showStatus(
           "Could not submit your homework. Please try again or contact your teacher. Details: " +
           (error.message || "Unknown error"),
           "err"
         );
+
       } finally {
         button.disabled = false;
         button.textContent = "Submit homework";
@@ -175,4 +492,4 @@
   </script>
 </body>
 </html>
-
+```

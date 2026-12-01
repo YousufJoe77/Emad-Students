@@ -33,23 +33,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 20px;
       font-weight: 800;
       letter-spacing: -1px;
       font-size: 26px;
       margin-bottom: 22px;
+      flex-wrap: wrap;
     }
 
     .brand-name span {
       color: #536dfe;
     }
 
-   .flag {
-  font-size: 90px;
-  line-height: 1;
-  filter: drop-shadow(0 5px 8px #17203325);
-  display: inline-block;
-}
+    /* BIG REAL UK FLAG */
+    .flag {
+      width: 150px;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+      border: 2px solid white;
+      box-shadow: 0 6px 18px #17203325;
+    }
 
     .card {
       background: white;
@@ -89,23 +94,33 @@
       display: block;
     }
 
-   .flag-badge {
-  position: absolute;
-  right: -18px;
-  bottom: -12px;
-  width: 65px;
-  height: 65px;
-  display: grid;
-  place-items: center;
-  background: white;
-  border-radius: 50%;
-  border: 2px solid #e5eaf3;
-  font-size: 43px;
-  box-shadow: 0 4px 14px #17203325;
-}
+    /* REAL UK FLAG BADGE ON TEACHER PHOTO */
+    .flag-badge {
+      position: absolute;
+      right: -22px;
+      bottom: -12px;
+      width: 66px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: white;
+      border-radius: 9px;
+      border: 2px solid white;
+      overflow: hidden;
+      box-shadow: 0 4px 14px #17203330;
+      transform: rotate(-5deg);
+    }
+
+    .flag-badge img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     .teacher-info {
       min-width: 0;
+      padding-left: 8px;
     }
 
     .teacher-label {
@@ -254,28 +269,42 @@
         padding: 16px;
       }
 
+      .brand {
+        gap: 14px;
+        font-size: 23px;
+      }
+
+      .flag {
+        width: 120px;
+        height: 72px;
+      }
+
       .teacher {
-        gap: 13px;
+        gap: 12px;
         padding: 12px;
       }
 
-      .teacher-photo-wrap,
-      .teacher-photo {
-        width: 78px;
-        height: 78px;
+      .teacher-photo-wrap {
+        flex: 0 0 76px;
+        width: 76px;
+        height: 76px;
       }
 
-      .teacher-photo-wrap {
-        flex-basis: 78px;
+      .teacher-photo {
+        width: 76px;
+        height: 76px;
       }
 
       .flag-badge {
-  width: 48px;
-  height: 48px;
-  font-size: 32px;
-  right: -12px;
-  bottom: -8px;
-}
+        width: 52px;
+        height: 37px;
+        right: -16px;
+        bottom: -9px;
+      }
+
+      .teacher-info {
+        padding-left: 4px;
+      }
     }
   </style>
 </head>
@@ -285,9 +314,12 @@
 
     <div class="brand">
       <span class="brand-name">EMAD<span>.</span> ENGLISH</span>
-     <img class="flag"
-     src="https://flagcdn.com/w160/gb.png"
-     alt="UK Flag">
+
+      <img
+        class="flag"
+        src="https://flagcdn.com/w320/gb.png"
+        alt="Flag of the United Kingdom"
+      >
     </div>
 
     <section class="card">
@@ -299,9 +331,13 @@
             src="WhatsApp Image 2026-11-30 at 7.58.47 PM.jpeg"
             alt="English teacher"
           >
+
           <span class="flag-badge">
-  <img src="https://flagcdn.com/w80/gb.png" alt="UK Flag">
-</span>
+            <img
+              src="https://flagcdn.com/w160/gb.png"
+              alt="UK flag"
+            >
+          </span>
         </div>
 
         <div class="teacher-info">
@@ -369,7 +405,7 @@
     </section>
 
     <footer>
-      🇬🇧 Emad English · Homework submission portal
+      Emad English · Homework submission portal
     </footer>
 
   </main>
@@ -499,3 +535,4 @@
   </script>
 </body>
 </html>
+```
